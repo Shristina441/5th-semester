@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tribhuvan University Examination Form</title>
+    <link rel="stylesheet" href="first.css">
+    <link rel="stylesheet" href="darkmode.css">
+</head>
+<body>
+    <form class="form-page">
+        <header class="form-header">
+            <div class="logo">
+                <img src="tribhuvan-university-logo.png" alt="Tribhuvan University logo">
+            </div>
+
+            <div class="university-title">
+                <h1>TRIBHUVAN UNIVERSITY</h1>
+                <h2>Faculty of BSc CSIT</h2>
+                <h3>Office of the Dean</h3>
+                <p>Examination Form for the Semester Examination of Bachelor Degree</p>
+                <p>2024(2081)</p>
+            </div>
+
+            <div class="photo-area">
+                <div class="photo-box">
+                    <img id="student-photo" src="student-photo.jpg" alt="Student photo">
+                </div>
+            </div>
+        </header>
+
+        <main class="form-body">
+            <div class="form-row">
+                <label>Examination Roll No.: <input class="line-input short-line" type="text" name="rollNumber"></label>
+                <label>Subject: <input class="line-input" type="text" name="subject"></label>
+            </div>
+
+            <div class="name-row">
+                <label>Full Name (in Block Letters):
+                    <span class="name-boxes">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                        <input type="text" name="fullName[]" maxlength="1">
+                    </span>
+                </label>
+                <span class="gender">
+                    <label><input type="radio" name="gender" value="male"> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                </span>
+            </div>
+
+            <div class="details-row">
+                <label>T.U. Registration No.: <input class="line-input" type="text" name="registrationNumber"></label>
+                <div></div>
+                <div class="semester-options">
+                    <span>Semester</span>
+                    <label class="checkbox-option">Full: <input type="checkbox" name="full"></label>
+                    <label class="checkbox-option">Partial: <input type="checkbox" name="partial"></label>
+                </div>
+            </div>
+
+            <div class="course-grid">
+                <div class="header-cell">S.No.</div>
+                <div class="header-cell">Code No.</div>
+                <div class="header-cell">Course Title</div>
+                <div class="header-cell">Credit<br>Hours</div>
+                <div class="header-cell">Assessment<br>(40%)</div>
+                <div class="header-cell">Remarks</div>
+
+                <div>1.</div>
+                <div><input type="text" name="code1"></div>
+                <div><input type="text" name="title1"></div>
+                <div><input type="text" name="credit1"></div>
+                <div><input type="text" name="assessment1"></div>
+                <div><input type="text" name="remarks1"></div>
+
+                <div>2.</div>
+                <div><input type="text" name="code2"></div>
+                <div><input type="text" name="title2"></div>
+                <div><input type="text" name="credit2"></div>
+                <div><input type="text" name="assessment2"></div>
+                <div><input type="text" name="remarks2"></div>
+
+                <div>3.</div>
+                <div><input type="text" name="code3"></div>
+                <div><input type="text" name="title3"></div>
+                <div><input type="text" name="credit3"></div>
+                <div><input type="text" name="assessment3"></div>
+                <div><input type="text" name="remarks3"></div>
+
+                <div>4.</div>
+                <div><input type="text" name="code4"></div>
+                <div><input type="text" name="title4"></div>
+                <div><input type="text" name="credit4"></div>
+                <div><input type="text" name="assessment4"></div>
+                <div><input type="text" name="remarks4"></div>
+
+                <div>5.</div>
+                <div><input type="text" name="code5"></div>
+                <div><input type="text" name="title5"></div>
+                <div><input type="text" name="credit5"></div>
+                <div><input type="text" name="assessment5"></div>
+                <div><input type="text" name="remarks5"></div>
+            </div>
+
+            <div class="attendance">Attendance Percentage: <input class="line-input" type="text" name="attendancePercentage"></div>
+
+            <div class="verified">
+                <div>
+                    <label><strong>Verified by:</strong> <input class="line-input" type="text" name="verifiedBy"></label>
+                </div>
+                <div class="verified-right">Signature of the Applicant<br>
+                    <input class="line-input long-line" type="text" name="applicantSignature">
+                </div>
+            </div>
+            <div class="signature-row">
+                <div>
+                    <label><strong>Signature of College chief:</strong> <input class="line-input" type="text" name="collegeChiefSignature"></label><br>
+                    <label>Date: <input class="line-input short-line" type="text" name="date"></label>
+                </div>
+                <div class="right"></div>
+            </div>
+        </main>
+
+        <footer class="form-footer">
+            <input class="submit-button" type="submit" value="Submit">
+            <input class="reset-button" type="reset" value="Reset">
+        </footer>
+    </form>
+</body>
+</html>

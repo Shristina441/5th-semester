@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px;
+    background: #fff;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+.form-stage {
+    width: min(100%, 740px);
+    margin: 0 auto;
+    padding: 7px;
+    background: #bfd3ce;
+}
+
+.registration-form {
+    width: min(100%, 545px);
+    margin: 0 auto;
+    padding: 18px 12.5% 30px;
+    border-radius: 8px;
+    background: #858c7d;
+    text-align: center;
+}
+
+.form-field {
+    margin-bottom: 22px;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 4px;
+    color: #fff;
+    font-size: 21px;
+    font-weight: normal;
+    text-align: center;
+}
+
+.form-field input {
+    width: min(100%, 280px);
+    height: 31px;
+    padding: 5px 8px;
+    border: 1px solid #c8d0cf;
+    border-radius: 5px;
+    background: #fff;
+    color: #222;
+    font: 14px Arial, sans-serif;
+}
+
+.choice-group {
+    min-width: 0;
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+    color: #111;
+    font-size: 20px;
+}
+
+.choice-group legend {
+    width: 100%;
+    padding: 0;
+    margin-bottom: 0;
+}
+
+.choice-group:not(.interests) {
+    min-height: 60px;
+}
+
+.choice-group:not(.interests) label {
+    display: inline-flex;
+    align-items: center;
+}
+
+.choice-group input {
+    width: 15px;
+    height: 15px;
+    margin: 0 4px 0 0;
+    accent-color: #376876;
+}
+
+.interest-options {
+    display: flex;
+    min-height: 80px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px 3px;
+    padding: 4px;
+    border: 1px solid #333;
+    border-radius: 3px;
+    background: #bfd3ce;
+}
+
+.interest-options label {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+button {
+    width: min(100%, 270px);
+    min-height: 40px;
+    border: 1px solid #183d46;
+    border-radius: 10px;
+    background: #376876;
+    color: #fff;
+    font: 16px Arial, sans-serif;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2e5a66;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #f4d77a;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 14px 10px;
+    }
+
+    .registration-form {
+        padding: 18px 8% 24px;
+    }
+
+    .field-label {
+        font-size: 19px;
+    }
+
+    .choice-group {
+        font-size: 18px;
+    }
+}

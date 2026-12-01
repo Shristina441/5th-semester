@@ -1,0 +1,44 @@
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #f1f1f1;
+    }
+
+    .form-page {
+        background-color: #1e1e1e;
+    }
+
+    .form-header,
+    .form-body,
+    .form-footer {
+        border-color: #aaaaaa;
+    }
+
+    .form-footer {
+        background-color: #2a2a2a;
+    }
+
+    .photo-box {
+        border-color: #eeeeee;
+    }
+
+    .course-grid {
+        border-color: #aaaaaa;
+    }
+
+    .line-input {
+        color: #ffffff;
+        border-bottom-color: #cccccc;
+    }
+
+    .name-boxes input,
+    .course-grid div {
+        border-color: #aaaaaa;
+    }
+
+    .course-grid input,
+    .name-boxes input {
+        background-color: #2d2d2d;
+        color: #ffffff;
+    }
+}

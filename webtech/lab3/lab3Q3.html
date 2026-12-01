@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB 3-Q3 | Registration Form</title>
+    <link rel="stylesheet" href="lab3Q3.css">
+</head>
+<body>
+    <main class="form-stage">
+        <form class="registration-form">
+            <div class="form-field">
+                <label class="field-label" for="full-name">Full Name:</label>
+                <input id="full-name" name="fullName" type="text" placeholder="Enter your Name" required>
+            </div>
+
+            <div class="form-field">
+                <label class="field-label" for="email">Email ID:</label>
+                <input id="email" name="email" type="email" placeholder="Enter your Email" required>
+            </div>
+
+            <div class="form-field">
+                <label class="field-label" for="password">Password:</label>
+                <input id="password" name="password" type="password" placeholder="Enter your Password" required>
+            </div>
+
+            <fieldset class="choice-group">
+                <legend class="field-label">Gender:</legend>
+                <label><input type="radio" name="gender" value="female" required> Female</label>
+                <label><input type="radio" name="gender" value="male"> Male</label>
+            </fieldset>
+
+            <fieldset class="choice-group interests">
+                <legend class="field-label">Click on your interests:</legend>
+                <div class="interest-options">
+                    <label><input type="checkbox" name="interests" value="coding"> Coding</label>
+                    <label><input type="checkbox" name="interests" value="singing"> Singing</label>
+                    <label><input type="checkbox" name="interests" value="football"> Football</label>
+                    <label><input type="checkbox" name="interests" value="dancing"> Dancing</label>
+                    <label><input type="checkbox" name="interests" value="basketball"> Basketball</label>
+                </div>
+            </fieldset>
+
+            <button type="submit">Register</button>
+        </form>
+    </main>
+</body>
+</html>

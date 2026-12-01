@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB 3-Q2 | Student Projects</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 32px 16px;
+            background: #f3f6fa;
+            color: #233044;
+            font-family: Arial, sans-serif;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            margin: 0 0 8px;
+            color: #193b62;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .page-subtitle {
+            margin: 0 0 22px;
+            color: #5b6878;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid #9aabc0;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 5px 16px #193b6218;
+        }
+
+        .project-table {
+            min-width: 720px;
+        }
+
+        .table-title,
+        .column-headings,
+        .project-group {
+            display: grid;
+            grid-template-columns: 0.55fr 2fr 1.5fr 1.35fr 1.1fr;
+        }
+
+        .table-title {
+            padding: 14px;
+            background: #193b62;
+            color: #fff;
+            font-size: 19px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .table-title div {
+            grid-column: 1 / -1;
+        }
+
+        .column-heading {
+            padding: 11px 9px;
+            background: #dce8f5;
+            color: #193b62;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .project-group {
+            gap: 1px;
+            padding: 1px;
+            background: #c8d2df;
+        }
+
+        .cell {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 10px;
+            background: #fff;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .project-number,
+        .project-name {
+            grid-row: span 2;
+            background: #f7f9fc;
+            font-weight: bold;
+        }
+
+        .column-heading:not(:last-child) {
+            border-right: 1px solid #c8d2df;
+        }
+
+        .table-footer {
+            padding: 12px 16px;
+            background: #edf3fa;
+            color: #193b62;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 22px 10px;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="page-title">LAB 3 - Question 2</div>
+        <div class="page-subtitle">Student Project Details</div>
+
+        <div class="table-wrap">
+            <div class="project-table">
+                <div class="table-title">
+                    <div>Projects Chosen by Students</div>
+                </div>
+                <div class="column-headings">
+                    <div class="column-heading">S.N</div>
+                    <div class="column-heading">Project Name</div>
+                    <div class="column-heading">Student Name</div>
+                    <div class="column-heading">Exam Roll Number</div>
+                    <div class="column-heading">Remarks</div>
+                </div>
+
+                <div class="project-group">
+                    <div class="cell project-number">1</div>
+                    <div class="cell project-name">Library Management System</div>
+                    <div class="cell">Aryan Sharma</div>
+                    <div class="cell">101</div>
+                    <div class="cell">Leader</div>
+                    <div class="cell">Sara kc</div>
+                    <div class="cell">102</div>
+                    <div class="cell">Member</div>
+                </div>
+
+                <div class="project-group">
+                    <div class="cell project-number">2</div>
+                    <div class="cell project-name">Online Food Ordering App</div>
+                    <div class="cell">sampanna Ghimire</div>
+                    <div class="cell">103</div>
+                    <div class="cell">Leader</div>
+                    <div class="cell">Nisha Thapa</div>
+                    <div class="cell">104</div>
+                    <div class="cell">Member</div>
+                </div>
+
+                <div class="project-group">
+                    <div class="cell project-number">3</div>
+                    <div class="cell project-name">Smart Attendance System</div>
+                    <div class="cell">Rohan Karki</div>
+                    <div class="cell">105</div>
+                    <div class="cell">Leader</div>
+                    <div class="cell">Anup Shrestha</div>
+                    <div class="cell">106</div>
+                    <div class="cell">Member</div>
+                </div>
+
+                <div class="project-group">
+                    <div class="cell">4</div>
+                    <div class="cell">Personal Portfolio Website</div>
+                    <div class="cell">Grace khatri</div>
+                    <div class="cell">107</div>
+                    <div class="cell">Individual</div>
+                </div>
+
+                <div class="table-footer">Total: 4 projects and 7 students</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,208 @@
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: "Times New Roman", serif;
+}
+
+.form-page {
+    width: 900px;
+    margin: 0 auto;
+}
+
+.form-header {
+    display: grid;
+    grid-template-columns: 100px auto 100px;
+    border: 1px solid black;
+    padding: 10px;
+}
+
+.logo {
+    width: 80px;
+}
+
+.logo img {
+    width: 80px;
+}
+
+.university-title {
+    text-align: center;
+}
+
+.form-body {
+    border: 1px solid black;
+    border-top: 0;
+    padding: 10px;
+}
+
+.photo-area {
+    text-align: center;
+}
+
+.photo-box {
+    width: 100px;
+    height: 110px;
+    border: 3px double black;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+.line-input {
+    display: inline-block;
+    width: 170px;
+    border-bottom: 1px dotted black;
+    border-top: 0;
+    border-right: 0;
+    border-left: 0;
+    padding: 0;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.short-line {
+    width: 90px;
+}
+
+.long-line {
+    width: 220px;
+}
+
+.name-row {
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.name-boxes {
+    display: inline-flex;
+}
+
+.name-boxes input {
+    width: 17px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid black;
+}
+
+.gender {
+    font-weight: normal;
+}
+
+.details-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.semester-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.checkbox-option {
+    font-weight: normal;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: 8% 12% 38% 12% 15% 15%;
+    border: 1px solid black;
+    margin-top: 12px;
+}
+
+.course-grid div {
+    border: 1px solid black;
+    height: 30px;
+    text-align: center;
+    padding-top: 5px;
+    box-sizing: border-box;
+}
+
+.course-grid .header-cell {
+    font-weight: bold;
+    height: 45px;
+    padding-top: 5px;
+}
+
+.course-grid input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.attendance {
+    margin-top: 10px;
+}
+
+.verified {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 10px;
+}
+
+.verified-right {
+    text-align: right;
+}
+
+.signature-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 25px;
+}
+
+.signature-row .right {
+    text-align: right;
+}
+
+.form-footer {
+    text-align: center;
+    border: 1px solid black;
+    border-top: 0;
+    padding: 15px;
+    background-color: #f2f2f2;
+}
+
+.submit-button,
+.reset-button {
+    color: white;
+    padding: 12px 26px;
+    margin: 0 6px;
+    border: 0;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+.submit-button {
+    background-color: #003366;
+}
+
+.reset-button {
+    background-color: #8b0000;
+}
+
+.submit-button:hover,
+.reset-button:hover {
+    opacity: 0.65;
+}
+
+.submit-button:focus,
+.reset-button:focus {
+    outline: 3px solid #ffbf00;
+}
