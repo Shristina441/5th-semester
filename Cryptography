@@ -1,4 +1,4 @@
-lab1
+lab1Q1
  A) Write a program to encrypt and decrypt a message using Ceasar Cipher. (write your unique message and key)
  write message, key, code and output of both encryption and decryption
 
@@ -51,3 +51,278 @@ print(f'Others will see: {ciphertext}')
 key2=input('Please enter the key to decrypt your message: ')
 plainText=decryptMessage(ciphertext,int(key2))
 print(f'Hidden Message seen by recevier: {plainText}')
+
+
+Lab2Q1
+A) Write a program to encrypt and decrypt a message using Vigenere Cipher. (write your unique message and key) write message, key, code and output of both encryption and decryption
+
+print("Shristina Neupane")
+
+def generate_vigenere_key(msg, key):
+    key = list(key)
+    if len(msg) == len(key):
+        return key
+    else:
+        for i in range(len(msg) - len(key)):
+            key.append(key[i % len(key)])
+    return "".join(key)
+
+def vigenere_encrypt(plain_text, key):
+    cipher_text = []
+    key_phrase = generate_vigenere_key(plain_text, key)
+    key_idx = 0
+
+    for char in plain_text:
+        if char.isalpha():
+            shift = ord(key_phrase[key_idx].lower()) - ord('a')
+            if char.isupper():
+                cipher_char = chr((ord(char) - ord('A') + shift) % 26 + ord('A'))
+            else:
+                cipher_char = chr((ord(char) - ord('a') + shift) % 26 + ord('a'))
+            cipher_text.append(cipher_char)
+            key_idx += 1
+        else:
+            cipher_text.append(char)
+
+    return "".join(cipher_text)
+
+def vigenere_decrypt(cipher_text, key):
+    plain_text = []
+    key_phrase = generate_vigenere_key(cipher_text, key)
+    key_idx = 0
+
+    for char in cipher_text:
+        if char.isalpha():
+            shift = ord(key_phrase[key_idx].lower()) - ord('a')
+            if char.isupper():
+                plain_char = chr((ord(char) - ord('A') - shift + 26) % 26 + ord('A'))
+            else:
+                plain_char = chr((ord(char) - ord('a') - shift + 26) % 26 + ord('a'))
+            plain_text.append(plain_char)
+            key_idx += 1
+        else:
+            plain_text.append(char)
+
+    return "".join(plain_text)
+
+# User Inputs
+message = input('Enter your message here: ')
+key = input('Enter your keyword here: ')
+
+# Encrypt
+ciphertext = vigenere_encrypt(message, key)
+print(f'Others will see (Ciphertext): {ciphertext}')
+
+# Decrypt
+key2 = input('Please enter the keyword to decrypt your message: ')
+plainText = vigenere_decrypt(ciphertext, key2)
+print(f'Hidden Message seen by receiver: {plainText}')
+
+
+lab2Q2
+B)  Write a program to encrypt and decrypt a message using Playfair Cipher.(write your unique message and key) write message, key, code and output of both encryption and decryption.
+print("Shristina Neupane")
+
+def prepare_key_matrix(key):
+    key = key.upper().replace("J", "I")
+    seen = set()
+    matrix_chars = []
+
+    for char in key:
+        if char.isalpha() and char not in seen:
+            seen.add(char)
+            matrix_chars.append(char)
+
+    alphabet = "ABCDEFGHIKLMNOPQRSTUVWXYZ"
+    for char in alphabet:
+        if char not in seen:
+            seen.add(char)
+            matrix_chars.append(char)
+
+    # Convert 1D list of 25 characters to 5x5 matrix
+    matrix = [matrix_chars[i:i+5] for i in range(0, 25, 5)]
+    return matrix
+
+def print_matrix(matrix):
+    print("\n--- 5x5 Playfair Key Matrix ---")
+    for row in matrix:
+        print(" ".join(row))
+    print("-------------------------------\n")
+
+def find_position(matrix, char):
+    for r in range(5):
+        for c in range(5):
+            if matrix[r][c] == char:
+                return r, c
+    return None
+
+def format_plain_text(text):
+    text = text.upper().replace("J", "I")
+    clean_text = ""
+    for char in text:
+        if char.isalpha():
+            clean_text += char
+
+    prepared_text = ""
+    i = 0
+    while i < len(clean_text):
+        char1 = clean_text[i]
+        if i + 1 < len(clean_text):
+            char2 = clean_text[i+1]
+            if char1 == char2:
+                prepared_text += char1 + "X"
+                i += 1
+            else:
+                prepared_text += char1 + char2
+                i += 2
+        else:
+            prepared_text += char1 + "X"
+            i += 1
+    return prepared_text
+
+def playfair_cipher(text, matrix, encrypt=True):
+    direction = 1 if encrypt else -1
+    result = []
+
+    for i in range(0, len(text), 2):
+        char1, char2 = text[i], text[i+1]
+        r1, c1 = find_position(matrix, char1)
+        r2, c2 = find_position(matrix, char2)
+
+        if r1 == r2:
+            # Same row: shift columns right (encrypt) or left (decrypt)
+            c1 = (c1 + direction) % 5
+            c2 = (c2 + direction) % 5
+        elif c1 == c2:
+            # Same column: shift rows down (encrypt) or up (decrypt)
+            r1 = (r1 + direction) % 5
+            r2 = (r2 + direction) % 5
+        else:
+            # Rectangle swap: swap columns
+            c1, c2 = c2, c1
+
+        result.append(matrix[r1][c1])
+        result.append(matrix[r2][c2])
+
+    return "".join(result)
+
+# User Inputs
+message = input('Enter your message here: ')
+key = input('Enter your keyword here: ')
+
+# Prepare and display matrix
+matrix = prepare_key_matrix(key)
+print_matrix(matrix)
+
+# Encrypt
+formatted_message = format_plain_text(message)
+ciphertext = playfair_cipher(formatted_message, matrix, encrypt=True)
+print(f'Others will see (Ciphertext): {ciphertext}')
+
+# Decrypt
+key2 = input('Please enter the keyword to decrypt your message: ')
+decrypt_matrix = prepare_key_matrix(key2)
+decrypted_text = playfair_cipher(ciphertext, decrypt_matrix, encrypt=False)
+print(f'Hidden Message seen by receiver (Decrypted): {decrypted_text}')
+
+
+Lab3Q1
+A) Write a program to encrypt and decrypt a message using Rail Fence Cipher. (write your unique message and key)write message, key, code and output of both encryption and decryption
+print("Shristina Neupane")
+
+def rail_fence_encrypt(text, key):
+    # Create an empty matrix representing the rails
+    rail = [['.' for i in range(len(text))] for j in range(key)]
+
+    dir_down = False
+    row, col = 0, 0
+
+    for i in range(len(text)):
+        # Check direction shift
+        if (row == 0) or (row == key - 1):
+            dir_down = not dir_down
+
+        rail[row][col] = text[i]
+        col += 1
+
+        # Find next row
+        if dir_down:
+            row += 1
+        else:
+            row -= 1
+
+    # Display the visual zig-zag matrix
+    print("\n--- Visual Zig-Zag Matrix (Box) ---")
+    for r in rail:
+        print(" ".join(r))
+    print("-----------------------------------\n")
+
+    # Construct cipher text by reading row by row
+    result = []
+    for r in range(key):
+        for c in range(len(text)):
+            if rail[r][c] != '.':
+                result.append(rail[r][c])
+    return "".join(result)
+
+def rail_fence_decrypt(cipher, key):
+    # Create a matrix to find positions of characters
+    rail = [['.' for i in range(len(cipher))] for j in range(key)]
+
+    dir_down = None
+    row, col = 0, 0
+
+    # Mark positions of the letters with '*'
+    for i in range(len(cipher)):
+        if row == 0:
+            dir_down = True
+        if row == key - 1:
+            dir_down = False
+
+        rail[row][col] = '*'
+        col += 1
+
+        if dir_down:
+            row += 1
+        else:
+            row -= 1
+
+    # Fill the marked spots with cipher characters
+    index = 0
+    for r in range(key):
+        for c in range(len(cipher)):
+            if (rail[r][c] == '*') and (index < len(cipher)):
+                rail[r][c] = cipher[index]
+                index += 1
+
+    # Read matrix in zig-zag pattern
+    result = []
+    row, col = 0, 0
+    for i in range(len(cipher)):
+        if row == 0:
+            dir_down = True
+        if row == key - 1:
+            dir_down = False
+
+        if rail[row][col] != '.':
+            result.append(rail[row][col])
+            col += 1
+
+        if dir_down:
+            row += 1
+        else:
+            row -= 1
+    return "".join(result)
+
+# User Inputs
+message = input('Enter your message here: ')
+key = int(input('Enter your key (number of rails) here: '))
+
+# Encrypt and print visualization
+ciphertext = rail_fence_encrypt(message, key)
+print(f'Others will see (Ciphertext): {ciphertext}')
+
+# Decrypt
+key2 = int(input('Please enter the key to decrypt your message: '))
+plainText = rail_fence_decrypt(ciphertext, key2)
+print(f'Hidden Message seen by receiver: {plainText}')
