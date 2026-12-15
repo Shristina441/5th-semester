@@ -1,0 +1,90 @@
+#Bubble sort
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int a[5], i, j, temp;
+    int steps = 0;
+
+    cout << "Enter 5 elements: ";
+
+    for (i = 0; i < 5; i++)
+    {
+        cin >> a[i];
+        steps++;
+    }
+
+    for (i = 0; i < 4; i++)
+    {
+        cout << "\nPass " << i + 1;
+
+        for (j = 0; j < 4 - i; j++)
+        {
+            steps++;
+
+            cout << "\nComparing " << a[j]
+                 << " and " << a[j + 1];
+
+            if (a[j] > a[j + 1])
+            {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+
+                steps = steps + 3;
+
+                cout << " -> Swapped";
+            }
+
+            cout << "\nArray: ";
+
+            for (int k = 0; k < 5; k++)
+                cout << a[k] << " ";
+        }
+    }
+
+    cout << "\n\nSorted Array: ";
+
+    for (i = 0; i < 5; i++)
+        cout << a[i] << " ";
+
+    cout << "\nTotal Steps = " << steps;
+
+    return 0;
+}
+
+#factorial
+#include <iostream>
+using namespace std;
+
+int steps = 0;
+
+int factorial(int n)
+{
+    steps++;
+
+    cout << "\nStep " << steps << ": factorial(" << n << ")";
+
+    if (n == 0)
+        return 1;
+
+    int result = n * factorial(n - 1);
+
+    return result;
+}
+
+int main()
+{
+    int n;
+
+    cout << "Enter a number: ";
+    cin >> n;
+
+    int result = factorial(n);
+
+    cout << "\nFactorial = " << result;
+    cout << "\nTotal Steps = " << steps;
+
+    return 0;
+}
