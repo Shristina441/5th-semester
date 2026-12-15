@@ -88,3 +88,39 @@ int main()
 
     return 0;
 }
+
+#Fibonacci
+#include <iostream>
+using namespace std;
+
+int steps = 0;
+
+int fibonacci(int n)
+{
+    steps++;
+
+    cout << "\nCalling fibonacci(" << n << ")";
+
+    if (n == 0 || n == 1)
+        return n;
+
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main()
+{
+    int n;
+
+    cout << "Enter number of terms: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++)
+    {
+        cout << "\nTerm " << i + 1 << " = "
+             << fibonacci(i);
+    }
+
+    cout << "\nTotal Steps = " << steps;
+
+    return 0;
+}
