@@ -124,3 +124,104 @@ int main()
 
     return 0;
 }
+#GCD
+#include <iostream>
+using namespace std;
+
+int steps = 0;
+
+int gcd(int a, int b)
+{
+    steps++;
+
+    cout << "\nStep " << steps << ": gcd("
+         << a << ", " << b << ")";
+
+    if (b == 0)
+        return a;
+
+    return gcd(b, a % b);
+}
+
+int main()
+{
+    int a, b;
+
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+
+    int result = gcd(a, b);
+
+    cout << "\nGCD = " << result;
+    cout << "\nTotal Steps = " << steps;
+
+    return 0;
+}
+
+#Insertion sort
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int a[5], i, j, key;
+    int steps = 0;
+
+    cout << "Enter 5 elements: ";
+
+    for (i = 0; i < 5; i++)
+    {
+        cin >> a[i];
+        steps++;
+    }
+
+    for (i = 1; i < 5; i++)
+    {
+        key = a[i];
+        steps++;
+
+        j = i - 1;
+
+        cout << "\nPass " << i << ": Key = " << key;
+
+        while (j >= 0)
+        {
+            steps++;
+
+            cout << "\nComparing " << a[j]
+                 << " with " << key;
+
+            if (a[j] > key)
+            {
+                a[j + 1] = a[j];
+                steps++;
+
+                j--;
+                steps++;
+
+                cout << " -> Shifted";
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        a[j + 1] = key;
+        steps++;
+
+        cout << "\nArray: ";
+        for (int k = 0; k < 5; k++)
+            cout << a[k] << " ";
+    }
+
+    cout << "\n\nSorted Array: ";
+
+    for (i = 0; i < 5; i++);
+        cout << a[i] << " ";
+
+    cout << "\nTotal Steps = " << steps;
+
+    return 0;
+}
